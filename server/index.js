@@ -5,6 +5,7 @@ const cors = require("cors");
 
 const { userRoute } = require("./routes/userRoute.js");
 const { residencyRoute } = require("./routes/residencyRoute.js");
+const { paymentRoute } = require("./routes/paymentRoute.js"); // ✅ NEW
 
 dotenv.config();
 
@@ -19,6 +20,10 @@ app.use(cors());
 // Routes
 app.use("/api/user", userRoute);
 app.use("/api/residency", residencyRoute);
+app.use("/api/payments", paymentRoute); // ✅ NEW
+
+// Optional: Health
+app.get("/health", (req, res) => res.json({ ok: true }));
 
 // Start server
 app.listen(PORT, () => {
